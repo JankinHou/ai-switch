@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__open-websearch__fetchGithubReadme",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "mcp__serena__list_dir",
+      "mcp__open-websearch__search",
+      "Bash(mkdir -p /Users/jankinhou/work/code/rust/ai-switch/.claude/plan && node --version && npm --version && cargo --version)",
+      "Bash(which rustup:*)",
+      "Bash(which pnpm:*)",
+      "Bash(npm create:*)",
+      "Bash(pnpm create:*)",
+      "Bash(source $HOME/.cargo/env 2>/dev/null && cargo --version && echo 'rust ready' || echo 'rust still installing')",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch/ai-switch-frontend && pnpm install 2>&1)",
+      "Bash(pnpm add:*)",
+      "Bash(source $HOME/.cargo/env 2>/dev/null && cargo --version && rustup --version)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch/ai-switch-frontend/src && mkdir -p components/ui components/layout components/tools components/providers components/mcp components/skills components/proxy components/env components/settings hooks lib/api lib/query locales/zh locales/en config types pages)",
+      "Bash(source ~/.cargo/env 2>/dev/null && cargo --version || ls ~/.cargo/bin/ 2>/dev/null | head -5 || echo 'rust not ready yet')",
+      "Bash(source ~/.cargo/env && rustup default stable 2>&1)",
+      "Read(//Users/jankinhou/.rustup/**)",
+      "Bash(sudo chown:*)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch/ai-switch-frontend && pnpm approve-builds 2>&1 | head -5 ; pnpm build 2>&1 | tail -30)",
+      "Bash(pnpm build:*)",
+      "Bash(source ~/.cargo/env && cargo --version 2>&1 && rustup toolchain list 2>&1)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch && source ~/.cargo/env && cargo install tauri-cli --version '^2' --locked 2>&1 | tail -5)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch && source ~/.cargo/env && cargo new --lib src-tauri 2>&1)",
+      "Bash(source ~/.cargo/env && cargo tauri --version 2>&1)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch/src-tauri && source ~/.cargo/env && cargo check 2>&1 | head -60)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch && source ~/.cargo/env && cargo check 2>&1 | tail -40)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep '^error' | head -20)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -E '^error' | head -20)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -A 10 'proc macro panicked')",
+      "Bash(mkdir -p /Users/jankinhou/work/code/rust/ai-switch/src-tauri/icons && cd /Users/jankinhou/work/code/rust/ai-switch/src-tauri/icons && source ~/.cargo/env && cargo install tauri-cli --version '^2' --locked 2>/dev/null; which cargo-tauri 2>/dev/null; source ~/.cargo/env && cargo tauri icon 2>&1 | head -5 || true)",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch && source ~/.cargo/env && cargo tauri icon 2>&1 | head -5)",
+      "Bash(python3 -c \"\nfrom PIL import Image\nimport os\nos.makedirs\\('src-tauri/icons', exist_ok=True\\)\nimg = Image.new\\('RGBA', \\(512, 512\\), \\(59, 130, 246, 255\\)\\)\nimg.save\\('app-icon.png'\\)\nprint\\('created'\\)\n\" 2>/dev/null || node -e \"\nconst {createCanvas} = require\\('canvas'\\);\n\" 2>/dev/null || echo 'need another approach')",
+      "Bash(source ~/.cargo/env && cargo tauri icon app-icon.png 2>&1 | tail -10)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -v '^warning' | tail -5)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -E '^error' | head -10)",
+      "Bash(git add:*)"
+    ]
+  }
+}
