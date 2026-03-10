@@ -36,7 +36,22 @@
       "Bash(source ~/.cargo/env && cargo tauri icon app-icon.png 2>&1 | tail -10)",
       "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -v '^warning' | tail -5)",
       "Bash(source ~/.cargo/env && cargo check 2>&1 | grep -E '^error' | head -10)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit:*)",
+      "Bash(source ~/.cargo/env && cargo check 2>&1 | grep '^error' | head -10)",
+      "mcp__serena__check_onboarding_performed",
+      "mcp__serena__activate_project",
+      "mcp__exa__web_search_exa",
+      "WebSearch",
+      "Bash(cd /Users/jankinhou/work/code/rust/ai-switch && cargo clean 2>&1 | tail -5)",
+      "Bash(export PATH=\"$HOME/.cargo/bin:$PATH\" && cargo clean)",
+      "Bash(ls /Users/jankinhou/work/code/rust/ai-switch/*.png 2>/dev/null || ls /Users/jankinhou/work/code/rust/ai-switch/src-tauri/*.png 2>/dev/null)",
+      "Bash(export PATH=\"$HOME/.cargo/bin:$PATH\" && cargo tauri icon app-icon.png)",
+      "Bash(export PATH=\"$HOME/.cargo/bin:$PATH\" && cargo check --manifest-path src-tauri/Cargo.toml 2>&1 | tail -5)",
+      "Bash(/Users/jankinhou/.cargo/bin/cargo check:*)",
+      "mcp__open-websearch__fetchWebContent",
+      "Bash(git branch:*)"
     ]
   }
 }
