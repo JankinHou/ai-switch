@@ -25,7 +25,7 @@ export function ProvidersPage() {
   })
 
   const updateMut = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: Partial<Provider> }) => providersApi.update(id, data),
+    mutationFn: ({ id, data }: { id: string; data: Provider }) => providersApi.update(id, data),
     onSuccess: () => { qc.invalidateQueries({ queryKey: queryKeys.providers }); setEditing(null) },
   })
 

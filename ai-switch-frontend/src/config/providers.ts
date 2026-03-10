@@ -79,6 +79,18 @@ export const PROVIDER_PRESETS: Record<string, ProviderPreset> = {
     models: ['llama3.2', 'qwen2.5-coder', 'deepseek-r1'],
     defaultModel: 'qwen2.5-coder',
   },
+  qdaimetro_openai: {
+    name: '青岛智运 (OpenAI格式)',
+    baseUrl: 'https://llmapi.qdaimetro.com/v1',
+    models: ['qwen3.5-plus', 'qwen3-coder-plus', 'qwen3-235b-a22b'],
+    defaultModel: 'qwen3.5-plus',
+  },
+  qdaimetro_anthropic: {
+    name: '青岛智运 (Anthropic格式)',
+    baseUrl: 'https://llmapi.qdaimetro.com',
+    models: ['qwen3.5-plus', 'qwen3-coder-plus', 'qwen3-235b-a22b'],
+    defaultModel: 'qwen3.5-plus',
+  },
   lmstudio: {
     name: 'LM Studio (本地)',
     baseUrl: 'http://localhost:1234/v1',
@@ -91,4 +103,5 @@ export const PRESET_GROUPS = [
   { label: '国际主流', keys: ['anthropic', 'openai', 'openrouter', 'groq', 'together'] },
   { label: '国内供应商', keys: ['deepseek', 'qwen', 'zhipu', 'moonshot', 'baichuan', 'siliconflow', 'volcengine'] },
   { label: '本地部署', keys: ['ollama', 'lmstudio'] },
+  { label: '企业私有', keys: ['qdaimetro_openai', 'qdaimetro_anthropic'] },
 ]

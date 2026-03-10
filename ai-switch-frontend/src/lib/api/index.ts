@@ -33,9 +33,17 @@ export const toolsApi = {
 // Provider commands
 export const providersApi = {
   getAll: () => invoke<Provider[]>('get_providers'),
-  create: (data: Omit<Provider, 'id' | 'createdAt' | 'updatedAt'>) =>
-    invoke<Provider>('create_provider', { data }),
-  update: (id: string, data: Partial<Provider>) =>
+  create: (data: Omit<Provider, 'id' | 'createdAt' | 'updatedAt'>) => {
+    const now = Date.now()
+    const provider: Provider = {
+      ...data,
+      id: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+    }
+    return invoke<Provider>('create_provider', { data: provider })
+  },
+  update: (id: string, data: Provider) =>
     invoke<Provider>('update_provider', { id, data }),
   delete: (id: string) => invoke<void>('delete_provider', { id }),
   activate: (id: string) => invoke<void>('activate_provider', { id }),

@@ -26,7 +26,7 @@ export function Sidebar() {
   return (
     <aside className="flex flex-col w-[220px] h-full bg-[hsl(var(--card))] border-r border-[hsl(var(--border))] select-none shrink-0">
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-5 pt-10 pb-6">
+      <div className="flex items-center gap-2.5 px-5 pt-4 pb-6">
         <div className="w-7 h-7 rounded-lg bg-[hsl(var(--primary))] flex items-center justify-center">
           <span className="text-[hsl(var(--primary-foreground))] text-xs font-bold">AI</span>
         </div>

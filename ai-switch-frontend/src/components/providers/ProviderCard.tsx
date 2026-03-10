@@ -1,5 +1,6 @@
 import { Building2, CheckCircle2, Trash2, Edit2, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { TOOLS } from '@/config/tools'
 import type { Provider } from '@/types'
 
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
 }
 
 export function ProviderCard({ provider, onActivate, onEdit, onDelete }: Props) {
+  const targetToolInfos = TOOLS.filter(t => provider.targetTools?.includes(t.id))
+
   return (
     <div
       className={cn(
@@ -28,7 +31,7 @@ export function ProviderCard({ provider, onActivate, onEdit, onDelete }: Props) 
             <div className="flex items-center gap-2">
               <span className="font-medium text-sm text-[hsl(var(--foreground))] truncate">{provider.name}</span>
               {provider.isActive && (
-                <span className="flex items-center gap-1 text-xs text-[hsl(var(--primary))]">
+                <span className="flex items-center gap-1 text-xs text-[hsl(var(--primary))] shrink-0">
                   <CheckCircle2 size={12} />
                   激活
                 </span>
@@ -38,6 +41,16 @@ export function ProviderCard({ provider, onActivate, onEdit, onDelete }: Props) 
             {provider.defaultModel && (
               <div className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">模型: {provider.defaultModel}</div>
             )}
+            {/* Target tools badges */}
+            {targetToolInfos.length > 0 && (
+              <div className="flex flex-wrap gap-1 mt-1.5">
+                {targetToolInfos.map(tool => (
+                  <span key={tool.id} className="text-xs px-1.5 py-0.5 rounded bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))]">
+                    {tool.icon} {tool.name}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -45,7 +58,7 @@ export function ProviderCard({ provider, onActivate, onEdit, onDelete }: Props) 
             <button
               onClick={() => onActivate(provider.id)}
               className="p-1.5 rounded-md text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] hover:bg-[hsl(var(--accent))] transition-colors"
-              title="激活"
+              title="激活并同步到工具"
             >
               <Zap size={14} />
             </button>

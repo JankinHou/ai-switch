@@ -1,6 +1,6 @@
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Globe, CheckCircle2, Loader2 } from 'lucide-react'
 import { queryKeys } from '@/lib/query/client'
 import { proxyApi } from '@/lib/api'
@@ -19,27 +19,42 @@ const PIP_MIRRORS = [
   { value: 'custom', label: '自定义' },
 ] as const
 
+const GITHUB_MIRRORS = [
+  { value: 'official', label: '官方 (github.com)' },
+  { value: 'ghproxy', label: 'ghp.ci 镜像（推荐）' },
+  { value: 'mirror', label: 'hub.gitmirror.com' },
+  { value: 'custom', label: '自定义' },
+] as const
+
 const TEST_URLS = [
   { label: 'Anthropic API', url: 'https://api.anthropic.com' },
   { label: 'OpenAI API', url: 'https://api.openai.com' },
   { label: 'DeepSeek API', url: 'https://api.deepseek.com' },
+  { label: 'GitHub', url: 'https://github.com' },
   { label: 'npm Registry', url: 'https://registry.npmjs.org' },
 ]
+
+const DEFAULT_FORM: ProxyConfig = {
+  npmMirror: 'official',
+  pipMirror: 'official',
+  githubMirror: 'official',
+}
 
 export function ProxyPage() {
   const { t } = useTranslation()
   const [latencies, setLatencies] = useState<Record<string, number | 'error'>>({})
   const [testing, setTesting] = useState<string | null>(null)
+  const [form, setForm] = useState<ProxyConfig>(DEFAULT_FORM)
 
   const { data: config } = useQuery({
     queryKey: queryKeys.proxyConfig,
     queryFn: proxyApi.getConfig,
   })
 
-  const [form, setForm] = useState<ProxyConfig>({
-    npmMirror: 'official',
-    pipMirror: 'official',
-  })
+  // Sync loaded config into form state once
+  useEffect(() => {
+    if (config) setForm(config)
+  }, [config])
 
   const setMut = useMutation({
     mutationFn: proxyApi.setConfig,
@@ -57,8 +72,6 @@ export function ProxyPage() {
     }
   }
 
-  const current = config ?? form
-
   return (
     <div className="p-6 h-full overflow-auto">
       <div className="mb-6">
@@ -69,6 +82,7 @@ export function ProxyPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Left: Mirror config */}
         <div className="space-y-5">
+
           {/* npm Mirror */}
           <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
             <div className="text-sm font-medium text-[hsl(var(--foreground))] mb-3">{t('proxy.npmMirror')}</div>
@@ -79,16 +93,16 @@ export function ProxyPage() {
                     type="radio"
                     name="npmMirror"
                     value={m.value}
-                    checked={current.npmMirror === m.value}
-                    onChange={e => setForm(prev => ({ ...prev, npmMirror: e.target.value as any }))}
+                    checked={form.npmMirror === m.value}
+                    onChange={e => setForm(prev => ({ ...prev, npmMirror: e.target.value as ProxyConfig['npmMirror'] }))}
                     className="accent-[hsl(var(--primary))]"
                   />
                   <span className="text-sm text-[hsl(var(--foreground))]">{m.label}</span>
                 </label>
               ))}
-              {current.npmMirror === 'custom' && (
+              {form.npmMirror === 'custom' && (
                 <input
-                  value={current.npmCustomUrl ?? ''}
+                  value={form.npmCustomUrl ?? ''}
                   onChange={e => setForm(prev => ({ ...prev, npmCustomUrl: e.target.value }))}
                   placeholder="https://"
                   className="w-full px-3 py-1.5 text-sm rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:border-[hsl(var(--primary))]"
@@ -107,13 +121,42 @@ export function ProxyPage() {
                     type="radio"
                     name="pipMirror"
                     value={m.value}
-                    checked={current.pipMirror === m.value}
-                    onChange={e => setForm(prev => ({ ...prev, pipMirror: e.target.value as any }))}
+                    checked={form.pipMirror === m.value}
+                    onChange={e => setForm(prev => ({ ...prev, pipMirror: e.target.value as ProxyConfig['pipMirror'] }))}
                     className="accent-[hsl(var(--primary))]"
                   />
                   <span className="text-sm text-[hsl(var(--foreground))]">{m.label}</span>
                 </label>
               ))}
+            </div>
+          </div>
+
+          {/* GitHub Mirror */}
+          <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-4">
+            <div className="text-sm font-medium text-[hsl(var(--foreground))] mb-3">GitHub 镜像</div>
+            <p className="text-xs text-[hsl(var(--muted-foreground))] mb-2">加速 GitHub Release 下载和 git clone</p>
+            <div className="space-y-2">
+              {GITHUB_MIRRORS.map(m => (
+                <label key={m.value} className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="githubMirror"
+                    value={m.value}
+                    checked={(form.githubMirror ?? 'official') === m.value}
+                    onChange={e => setForm(prev => ({ ...prev, githubMirror: e.target.value as ProxyConfig['githubMirror'] }))}
+                    className="accent-[hsl(var(--primary))]"
+                  />
+                  <span className="text-sm text-[hsl(var(--foreground))]">{m.label}</span>
+                </label>
+              ))}
+              {form.githubMirror === 'custom' && (
+                <input
+                  value={form.githubCustomUrl ?? ''}
+                  onChange={e => setForm(prev => ({ ...prev, githubCustomUrl: e.target.value }))}
+                  placeholder="https://"
+                  className="w-full px-3 py-1.5 text-sm rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:border-[hsl(var(--primary))]"
+                />
+              )}
             </div>
           </div>
 
@@ -124,7 +167,7 @@ export function ProxyPage() {
               <div>
                 <label className="text-xs text-[hsl(var(--muted-foreground))] mb-1 block">HTTP_PROXY</label>
                 <input
-                  value={current.httpProxy ?? ''}
+                  value={form.httpProxy ?? ''}
                   onChange={e => setForm(prev => ({ ...prev, httpProxy: e.target.value }))}
                   placeholder="http://127.0.0.1:7890"
                   className="w-full px-3 py-1.5 text-sm rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:border-[hsl(var(--primary))]"
@@ -133,7 +176,7 @@ export function ProxyPage() {
               <div>
                 <label className="text-xs text-[hsl(var(--muted-foreground))] mb-1 block">HTTPS_PROXY</label>
                 <input
-                  value={current.httpsProxy ?? ''}
+                  value={form.httpsProxy ?? ''}
                   onChange={e => setForm(prev => ({ ...prev, httpsProxy: e.target.value }))}
                   placeholder="http://127.0.0.1:7890"
                   className="w-full px-3 py-1.5 text-sm rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] text-[hsl(var(--foreground))] focus:outline-none focus:border-[hsl(var(--primary))]"

@@ -11,6 +11,7 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             models      TEXT NOT NULL DEFAULT '[]',
             default_model TEXT,
             is_active   INTEGER NOT NULL DEFAULT 0,
+            target_tools TEXT NOT NULL DEFAULT '[\"claude-code\"]',
             created_at  INTEGER NOT NULL,
             updated_at  INTEGER NOT NULL
         );
@@ -38,5 +39,9 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             value       TEXT NOT NULL
         );
     ")?;
+
+    // Migration: add target_tools column if not exists (for existing DBs)
+    let _ = conn.execute("ALTER TABLE providers ADD COLUMN target_tools TEXT NOT NULL DEFAULT '[\"claude-code\"]'", []);
+
     Ok(())
 }

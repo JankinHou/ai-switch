@@ -29,6 +29,7 @@ export interface Provider {
   models: string[]
   defaultModel?: string
   isActive: boolean
+  targetTools: ToolId[]  // which tools this provider applies to
   createdAt: number
   updatedAt: number
 }
@@ -81,6 +82,8 @@ export interface ProxyConfig {
   npmCustomUrl?: string
   pipMirror: 'tuna' | 'aliyun' | 'official' | 'custom'
   pipCustomUrl?: string
+  githubMirror?: 'official' | 'ghproxy' | 'mirror' | 'custom'
+  githubCustomUrl?: string
   httpProxy?: string
   httpsProxy?: string
 }
